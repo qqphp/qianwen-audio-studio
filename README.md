@@ -15,6 +15,10 @@ npm start
 
 打开 [http://127.0.0.1:3001](http://127.0.0.1:3001)。开发模式执行 `npm run dev`，前端地址为 [http://127.0.0.1:5173](http://127.0.0.1:5173)，API 为 3001。
 
+Windows 下也可以双击根目录的 **`start-service.cmd`** 启动服务并打开浏览器，双击 **`stop-service.cmd`** 停止。启动会检查 Node.js 版本、在缺少依赖时安装依赖，并重新构建前端；服务在后台运行，关闭浏览器或启动窗口不会停止服务。重复启动不会创建第二个服务。日志与进程记录保存在 `data/service-3001.*`，停止时验证项目路径及进程身份，不会按端口批量结束其他 Node.js 程序。
+
+命令行也可使用 `powershell -ExecutionPolicy Bypass -File scripts/start-service.ps1` / `scripts/stop-service.ps1`。两者均支持 `-Port 3005` 指定端口（启动与停止须保持一致）；启动脚本额外支持 `-OpenBrowser`。脚本也能识别和停止通过 `npm start` 启动的当前项目服务；开发模式的 Vite 与 watch 进程请在原终端按 Ctrl+C 结束。
+
 本机已提供的基础试听文件在 `docs/audio-details/play-sample`，下载的系统音色在 `docs/audio-details/system-samples`。音频体积较大，不进入 Git；`voices:download` 会补齐缺失的基础试听并下载 192 个系统样本，已有文件会跳过。首次下载基础音色包可能需要较长时间和数百 MB 存储空间。音色样本来自阿里云官方，仅用于音色评估，其使用条件以供应商约定为准。
 
 ## 首次配置

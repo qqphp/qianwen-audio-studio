@@ -46,6 +46,7 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
     next();
   });
   app.use(express.json({ limit: "3mb" }));
+  app.get('/api/health', (req, res) => res.json({ app: 'qianwen-audio-studio', root, pid: process.pid }));
   app.use("/audio", express.static(audioDir));
   app.use(
     "/samples/base",
