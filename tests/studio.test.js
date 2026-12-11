@@ -116,7 +116,8 @@ test("end-to-end: settings, models, AI scripts, all job types, SSE, retry, cance
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "qianwen-test-")),
     requests = [];
   let fail = true,
-    delayStarted = false;
+    delayStarted = false,
+    speechProbes = 0;
   const seeded = createStore(dir);
   const interruptedId = crypto.randomUUID();
   seeded.put("jobs", {
@@ -129,6 +130,11 @@ test("end-to-end: settings, models, AI scripts, all job types, SSE, retry, cance
   });
   seeded.close();
   const upstream = http.createServer(async (req, res) => {
+    if (req.url === "/tts" && req.method === "GET") {
+      speechProbes++;
+      res.statusCode = 405;
+      return res.end("Use POST for synthesis");
+    }
     if (req.url === "/audio.wav") {
       res.setHeader("Content-Type", "audio/wav");
       return res.end(wav());
@@ -361,6 +367,58 @@ test("end-to-end: settings, models, AI scripts, all job types, SSE, retry, cance
           .status,
         400,
       );
+    },
+  );
+  await t.test(
+    "network settings migrate without losing keys; connectivity tests never synthesize",
+    async () => {
+      assert.equal((await call("/settings")).value.text.network.mode, "system");
+      assert.equal(
+        (
+          await call("/settings", "PUT", {
+            text: {
+              network: { mode: "proxy", proxyUrl: "socks5://localhost:7890" },
+            },
+          })
+        ).status,
+        400,
+      );
+      assert.equal(store.settings().text.apiKey, key);
+      const textProbe = await call("/network/test", "POST", {
+        kind: "text",
+        config: { network: { mode: "direct", proxyUrl: "" } },
+      });
+      assert.equal(textProbe.status, 200);
+      assert.equal(textProbe.value.network.route, "direct");
+      assert.equal(
+        store.settings().text.network.mode,
+        "system",
+        "testing must not persist form changes",
+      );
+      const before = requests.filter((r) => r.url === "/tts").length;
+      const speechProbe = await call("/network/test", "POST", {
+        kind: "speech",
+      });
+      assert.equal(speechProbe.status, 200);
+      assert.equal(speechProbe.value.httpStatus, 405);
+      assert.equal(speechProbes, 1);
+      assert.equal(
+        requests.filter((r) => r.url === "/tts").length,
+        before,
+        "test must not create any paid POST",
+      );
+      assert.equal(
+        (
+          await call("/settings", "PUT", {
+            text: { network: { mode: "direct", proxyUrl: "" } },
+          })
+        ).status,
+        200,
+      );
+      assert.equal(store.settings().text.network.mode, "direct");
+      await call("/settings", "PUT", {
+        text: { network: { mode: "system", proxyUrl: "" } },
+      });
     },
   );
   await t.test(

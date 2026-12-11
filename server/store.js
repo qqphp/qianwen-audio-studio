@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
+import { networkDefaults } from "./network.js";
 export function createStore(dir) {
   fs.mkdirSync(dir, { recursive: true });
   const keyPath = path.join(dir, "secret.key");
@@ -29,7 +30,7 @@ export function createStore(dir) {
   return {
     settings() {
       const r = db.prepare("SELECT value FROM kv WHERE id=?").get("settings");
-      return r
+      const settings = r
         ? open(r.value)
         : {
             speech: {
@@ -45,6 +46,12 @@ export function createStore(dir) {
               model: "",
             },
           };
+      for (const kind of ["speech", "text"])
+        settings[kind].network = {
+          ...networkDefaults,
+          ...settings[kind].network,
+        };
+      return settings;
     },
     saveSettings(s) {
       db.prepare("INSERT OR REPLACE INTO kv VALUES (?,?)").run(

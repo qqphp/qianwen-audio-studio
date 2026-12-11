@@ -1,4 +1,5 @@
 import { ttsBody } from "../shared/contract.js";
+import { openNetwork, networkError } from "./network.js";
 export function redact(value, secrets = []) {
   if (typeof value === "string") {
     let s = value;
@@ -42,7 +43,15 @@ export function textUrl(base, suffix) {
   return u.href;
 }
 export function createProviders(store) {
-  async function call(kind, url, config, body, signal, stream = false) {
+  async function call(
+    kind,
+    url,
+    config,
+    body,
+    signal,
+    stream = false,
+    probe = false,
+  ) {
     if (!config.apiKey)
       throw Error(
         `请先在设置中保存${kind === "speech" ? "语音" : "文本模型"}密钥`,
@@ -61,24 +70,57 @@ export function createProviders(store) {
     };
     store.put("logs", redact(log, secrets));
     const start = Date.now();
+    let connection;
     try {
-      const r = await fetch(url, {
-        method: body ? "POST" : "GET",
-        headers: {
-          Authorization: `Bearer ${config.apiKey}`,
-          ...(body ? { "Content-Type": "application/json" } : {}),
-          ...(stream ? { "X-DashScope-SSE": "enable" } : {}),
+      connection = await openNetwork(
+        url,
+        {
+          method: body ? "POST" : "GET",
+          headers: {
+            Authorization: `Bearer ${config.apiKey}`,
+            ...(body ? { "Content-Type": "application/json" } : {}),
+            ...(stream ? { "X-DashScope-SSE": "enable" } : {}),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+          signal: AbortSignal.any([
+            signal || new AbortController().signal,
+            AbortSignal.timeout(probe || !body ? 25000 : 180000),
+          ]),
         },
-        body: body ? JSON.stringify(body) : undefined,
-        signal: AbortSignal.any([
-          signal || new AbortController().signal,
-          AbortSignal.timeout(180000),
-        ]),
-      });
+        config.network,
+        { allowFallback: !body },
+      );
+      const r = connection.response;
+      log.network = connection.network;
       log.httpStatus = r.status;
       if (!r.ok) {
         const message = (await r.text()).slice(0, 10000);
+        if (
+          probe &&
+          kind === "speech" &&
+          [400, 405, 415, 422].includes(r.status)
+        ) {
+          log.status = "success";
+          log.response = {
+            httpStatus: r.status,
+            note: "已连接服务，未执行语音合成；语音权限与音质需实际生成验证",
+          };
+          return { ...log.response, network: log.network };
+        }
+        if ([401, 403].includes(r.status))
+          throw Error(
+            `HTTP ${r.status}：服务已连接，但认证或权限检查失败，请检查密钥、业务空间与地域`,
+          );
         throw Error(`HTTP ${r.status}: ${message}`);
+      }
+      if (probe) {
+        await r.body?.cancel();
+        log.status = "success";
+        return {
+          httpStatus: r.status,
+          network: log.network,
+          note: "连接成功，未执行生成请求",
+        };
       }
       let result;
       if (stream) {
@@ -133,12 +175,18 @@ export function createProviders(store) {
         log.response = result;
       }
       log.status = "success";
-      return result;
+      return { ...result, network: log.network };
     } catch (e) {
+      if (e.network) log.network = e.network;
       log.status = signal?.aborted ? "cancelled" : "error";
-      log.error = redact(e.message, secrets);
+      const detail =
+        !e.network && (e.message === "fetch failed" || e.cause || e.code)
+          ? networkError(e, connection?.network)
+          : e;
+      log.error = redact(detail.message, secrets);
       throw Error(log.error);
     } finally {
+      await connection?.close();
       log.duration = Date.now() - start;
       store.put("logs", redact(log, secrets));
     }
@@ -165,6 +213,29 @@ export function createProviders(store) {
         signal,
         segment.word_timestamp_enabled,
       );
+    },
+    test(kind, config) {
+      return call(
+        kind,
+        kind === "speech"
+          ? speechUrl(config)
+          : textUrl(config.baseUrl, "models"),
+        config,
+        undefined,
+        undefined,
+        false,
+        true,
+      );
+    },
+    async download(config, url, signal) {
+      const connection = await openNetwork(url, { signal }, config.network);
+      try {
+        if (!connection.response.ok)
+          throw Error(`音频下载失败 HTTP ${connection.response.status}`);
+        return Buffer.from(await connection.response.arrayBuffer());
+      } finally {
+        await connection.close();
+      }
     },
   };
 }

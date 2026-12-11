@@ -811,11 +811,66 @@ function JobResult({ job, onRefresh, notify, onRestore }) {
   );
 }
 
+function NetworkControls({ kind, config, onChange, busy, onTest, result }) {
+  const network = config.network || { mode: "system", proxyUrl: "" };
+  return (
+    <div className="network-controls">
+      <Field label="连接方式">
+        <select
+          aria-label={`${kind === "speech" ? "语音" : "文本"}连接方式`}
+          value={network.mode}
+          onChange={(e) => onChange({ ...network, mode: e.target.value })}
+        >
+          <option value="system">跟随系统代理（默认）</option>
+          <option value="direct">直接连接</option>
+          <option value="proxy">指定代理</option>
+        </select>
+      </Field>
+      {network.mode === "proxy" && (
+        <Field
+          label="HTTP 代理地址"
+          hint="例如 http://127.0.0.1:7890；代理软件必须运行。"
+        >
+          <input
+            aria-label={`${kind === "speech" ? "语音" : "文本"}代理地址`}
+            value={network.proxyUrl}
+            placeholder="http://127.0.0.1:7890"
+            onChange={(e) => onChange({ ...network, proxyUrl: e.target.value })}
+          />
+        </Field>
+      )}
+      <p className="muted">
+        {network.mode === "system"
+          ? "每次请求读取系统设置：开启代理则使用代理，关闭后直连。PAC 自动脚本请改为指定代理。"
+          : network.mode === "direct"
+            ? "不使用系统代理或环境变量代理。"
+            : "固定使用此代理，代理关闭时请求会失败。"}
+      </p>
+      <Button
+        icon={busy ? Loader2 : RefreshCw}
+        disabled={busy}
+        onClick={onTest}
+      >
+        测试{kind === "speech" ? "语音" : "文本模型"}连接
+      </Button>
+      {result && (
+        <p
+          className={result.error ? "error-text" : "network-result"}
+          role="status"
+        >
+          {result.error ||
+            `${result.note} · ${result.network?.route === "proxy" ? "代理 " + result.network.proxyUrl : "直连"} · HTTP ${result.httpStatus}${result.network?.attempts?.length > 1 ? "（已尝试备用连接）" : ""}`}
+        </p>
+      )}
+    </div>
+  );
+}
 function SettingsPage({ settings, onSaved, notify }) {
   const [tab, setTab] = useState("speech"),
     [form, setForm] = useState(settings),
     [models, setModels] = useState([]),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [networkResults, setNetworkResults] = useState({});
   useEffect(() => setForm(settings), [settings]);
   const set = (k, v) =>
     setForm((f) => ({ ...f, [tab]: { ...f[tab], [k]: v } }));
@@ -836,9 +891,26 @@ function SettingsPage({ settings, onSaved, notify }) {
       setBusy(true);
       const r = await api("/models", "POST", form.text);
       setModels(r.models);
-      notify(`已获取 ${r.models.length} 个模型`);
+      notify(
+        `已获取 ${r.models.length} 个模型 · ${r.network?.route === "proxy" ? "通过代理" : "直连"}`,
+      );
     } catch (e) {
       notify(e.message, "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const testNetwork = async (kind) => {
+    setBusy(true);
+    setNetworkResults((r) => ({ ...r, [kind]: null }));
+    try {
+      const result = await api("/network/test", "POST", {
+        kind,
+        config: form[kind],
+      });
+      setNetworkResults((r) => ({ ...r, [kind]: result }));
+    } catch (e) {
+      setNetworkResults((r) => ({ ...r, [kind]: { error: e.message } }));
     } finally {
       setBusy(false);
     }
@@ -861,120 +933,194 @@ function SettingsPage({ settings, onSaved, notify }) {
           <Sparkles size={18} />
           模型配置
         </button>
-      </div>
-      <section className="card settings-card">
-        <div className="card-heading">
-          <h2>{tab === "speech" ? "千问语音服务" : "OpenAI 兼容文本模型"}</h2>
-          <span className="badge">
-            {tab === "speech" ? "Qwen-Audio-TTS" : "Chat Completions"}
-          </span>
-        </div>
-        <p className="muted">
-          {tab === "speech"
-            ? "用于将配音文稿合成为音频。"
-            : "用于文稿润色、段落拆分和 AI 配音编排。"}
-        </p>
-        {tab === "speech" ? (
-          <>
-            <Field
-              label="请求地址"
-              hint="支持 {WorkspaceId} 和 {Region} 占位符，也可填写完整网关地址。"
-            >
-              <input
-                value={form.speech.endpoint}
-                onChange={(e) => set("endpoint", e.target.value)}
-              />
-            </Field>
-            <div className="two-col">
-              <Field label="语音业务空间 ID">
-                <input
-                  value={form.speech.workspaceId}
-                  placeholder="WorkspaceId"
-                  onChange={(e) => set("workspaceId", e.target.value)}
-                />
-              </Field>
-              <Field label="地域">
-                <select
-                  value={form.speech.region}
-                  onChange={(e) => set("region", e.target.value)}
-                >
-                  <option value="cn-beijing">华北 2 · 北京</option>
-                  <option value="ap-southeast-1">新加坡</option>
-                  <option value="eu-central-1">德国 · 法兰克福</option>
-                </select>
-              </Field>
-            </div>
-          </>
-        ) : (
-          <Field
-            label="Base URL"
-            hint="填写含 /v1 的基础地址，系统自动追加 /models 或 /chat/completions。"
-          >
-            <input
-              value={form.text.baseUrl}
-              onChange={(e) => set("baseUrl", e.target.value)}
-            />
-          </Field>
-        )}
-        <Field
-          label="API Key"
-          hint={
-            form[tab].hasKey
-              ? "已保存密钥。留空保留原密钥，输入新值可替换。"
-              : "密钥仅保存在本机加密配置中。"
-          }
+        <button
+          className={tab === "network" ? "active" : ""}
+          onClick={() => setTab("network")}
         >
-          <input
-            type="password"
-            autoComplete="new-password"
-            value={form[tab].apiKey || ""}
-            placeholder={form[tab].hasKey ? "•••••••• 已配置" : "输入 API Key"}
-            onChange={(e) => set("apiKey", e.target.value)}
-          />
-        </Field>
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={!!form[tab].clearKey}
-            onChange={(e) => set("clearKey", e.target.checked)}
-          />
-          删除已保存的密钥
-        </label>
-        {tab === "text" && (
-          <div className="model-select">
-            <Field label="模型 ID">
-              <input
-                list="text-models"
-                value={form.text.model}
-                onChange={(e) => set("model", e.target.value)}
-                placeholder="选择或手动输入模型 ID"
+          <SlidersHorizontal size={18} />
+          网络配置
+        </button>
+      </div>
+      {tab === "network" ? (
+        <section className="card settings-card">
+          <div className="card-heading">
+            <h2>网络配置</h2>
+            <span className="badge">按服务独立设置</span>
+          </div>
+          <p className="muted">
+            修改后保存即生效，无需重启。连接测试使用当前表单，不会保存修改，也不会生成付费内容。
+          </p>
+          {["speech", "text"].map((kind) => (
+            <section className="network-section" key={kind}>
+              <h3>
+                {kind === "speech" ? "千问语音服务" : "OpenAI 兼容文本模型"}
+              </h3>
+              <NetworkControls
+                kind={kind}
+                config={form[kind]}
+                busy={busy}
+                result={networkResults[kind]}
+                onTest={() => testNetwork(kind)}
+                onChange={(network) => {
+                  setForm((f) => ({ ...f, [kind]: { ...f[kind], network } }));
+                  setNetworkResults((r) => ({ ...r, [kind]: null }));
+                }}
               />
-              <datalist id="text-models">
-                {models.map((m) => (
-                  <option key={m} value={m} />
-                ))}
-              </datalist>
-            </Field>
-            <Button icon={RefreshCw} disabled={busy} onClick={fetchModels}>
-              获取模型
+            </section>
+          ))}
+          <p className="muted">
+            仅获取模型和连接测试允许在系统代理连接失败后尝试直连。付费生成不会自动重发。
+          </p>
+          <div className="settings-footer">
+            <Button kind="primary" icon={Check} disabled={busy} onClick={save}>
+              保存配置
             </Button>
           </div>
-        )}
-        <div className="settings-footer">
-          <p>
-            <CheckCircle2 size={16} />
-            已保存的密钥不会返回浏览器或写入请求日志。
+        </section>
+      ) : (
+        <section className="card settings-card">
+          <div className="card-heading">
+            <h2>{tab === "speech" ? "千问语音服务" : "OpenAI 兼容文本模型"}</h2>
+            <span className="badge">
+              {tab === "speech" ? "Qwen-Audio-TTS" : "Chat Completions"}
+            </span>
+          </div>
+          <p className="muted">
+            {tab === "speech"
+              ? "用于将配音文稿合成为音频。"
+              : "用于文稿润色、段落拆分和 AI 配音编排。"}
           </p>
-          <Button
-            kind="primary"
-            icon={busy ? Loader2 : Check}
-            disabled={busy}
-            onClick={save}
+          {tab === "speech" ? (
+            <>
+              <Field
+                label="请求地址"
+                hint="支持 {WorkspaceId} 和 {Region} 占位符，也可填写完整网关地址。"
+              >
+                <input
+                  value={form.speech.endpoint}
+                  onChange={(e) => set("endpoint", e.target.value)}
+                />
+              </Field>
+              <div className="two-col">
+                <Field label="语音业务空间 ID">
+                  <input
+                    value={form.speech.workspaceId}
+                    placeholder="WorkspaceId"
+                    onChange={(e) => set("workspaceId", e.target.value)}
+                  />
+                </Field>
+                <Field label="地域">
+                  <select
+                    value={form.speech.region}
+                    onChange={(e) => set("region", e.target.value)}
+                  >
+                    <option value="cn-beijing">华北 2 · 北京</option>
+                    <option value="ap-southeast-1">新加坡</option>
+                    <option value="eu-central-1">德国 · 法兰克福</option>
+                  </select>
+                </Field>
+              </div>
+            </>
+          ) : (
+            <Field
+              label="Base URL"
+              hint="填写含 /v1 的基础地址，系统自动追加 /models 或 /chat/completions。"
+            >
+              <input
+                value={form.text.baseUrl}
+                onChange={(e) => set("baseUrl", e.target.value)}
+              />
+            </Field>
+          )}
+          <Field
+            label="API Key"
+            hint={
+              form[tab].hasKey
+                ? "已保存密钥。留空保留原密钥，输入新值可替换。"
+                : "密钥仅保存在本机加密配置中。"
+            }
           >
-            保存配置
-          </Button>
-        </div>
-      </section>
+            <input
+              type="password"
+              autoComplete="new-password"
+              value={form[tab].apiKey || ""}
+              placeholder={
+                form[tab].hasKey ? "•••••••• 已配置" : "输入 API Key"
+              }
+              onChange={(e) => set("apiKey", e.target.value)}
+            />
+          </Field>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={!!form[tab].clearKey}
+              onChange={(e) => set("clearKey", e.target.checked)}
+            />
+            删除已保存的密钥
+          </label>
+          {tab === "text" && (
+            <div className="model-select">
+              <Field label="模型 ID">
+                <input
+                  list="text-models"
+                  value={form.text.model}
+                  onChange={(e) => set("model", e.target.value)}
+                  placeholder="选择或手动输入模型 ID"
+                />
+                <datalist id="text-models">
+                  {models.map((m) => (
+                    <option key={m} value={m} />
+                  ))}
+                </datalist>
+              </Field>
+              <Button icon={RefreshCw} disabled={busy} onClick={fetchModels}>
+                获取模型
+              </Button>
+            </div>
+          )}
+          <div className="network-shortcut">
+            <span>
+              网络：
+              {
+                {
+                  system: "跟随系统代理",
+                  direct: "直接连接",
+                  proxy: "指定代理",
+                }[form[tab].network?.mode || "system"]
+              }
+            </span>
+            <Button onClick={() => setTab("network")}>网络配置</Button>
+            <Button disabled={busy} onClick={() => testNetwork(tab)}>
+              测试连接
+            </Button>
+          </div>
+          {networkResults[tab] && (
+            <p
+              className={
+                networkResults[tab].error ? "error-text" : "network-result"
+              }
+              role="status"
+            >
+              {networkResults[tab].error ||
+                `${networkResults[tab].note} · ${networkResults[tab].network?.route === "proxy" ? "代理" : "直连"}`}
+            </p>
+          )}
+          <div className="settings-footer">
+            <p>
+              <CheckCircle2 size={16} />
+              已保存的密钥不会返回浏览器或写入请求日志。
+            </p>
+            <Button
+              kind="primary"
+              icon={busy ? Loader2 : Check}
+              disabled={busy}
+              onClick={save}
+            >
+              保存配置
+            </Button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -2000,6 +2146,16 @@ function App() {
                           <small>{l.method}</small>
                         </b>
                         <code>{l.request?.model || l.url}</code>
+                        {l.network && (
+                          <small className="request-route">
+                            {l.network.route === "proxy"
+                              ? `代理 · ${l.network.proxyUrl}`
+                              : "直连"}
+                            {l.network.attempts?.length > 1
+                              ? " · 已尝试备用连接"
+                              : ""}
+                          </small>
+                        )}
                       </span>
                       <span
                         className={`status ${l.status === "pending" ? "running" : l.status}`}

@@ -10,6 +10,7 @@ import { once } from "node:events";
 import { createStore } from "./store.js";
 import { createProviders, redact, textUrl } from "./providers.js";
 import { MODELS, validateSegment, defaults } from "../shared/contract.js";
+import { validateNetwork } from "./network.js";
 const exec = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const voices = JSON.parse(
@@ -46,7 +47,9 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
     next();
   });
   app.use(express.json({ limit: "3mb" }));
-  app.get('/api/health', (req, res) => res.json({ app: 'qianwen-audio-studio', root, pid: process.pid }));
+  app.get("/api/health", (req, res) =>
+    res.json({ app: "qianwen-audio-studio", root, pid: process.pid }),
+  );
   app.use("/audio", express.static(audioDir));
   app.use(
     "/samples/base",
@@ -87,6 +90,8 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
               old[section][key] = body[section][key].trim();
           }
         if (body[section].clearKey === true) old[section].apiKey = "";
+        if (body[section].network !== undefined)
+          old[section].network = validateNetwork(body[section].network);
       }
     if (
       !["cn-beijing", "ap-southeast-1", "eu-central-1"].includes(
@@ -112,9 +117,33 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
         ...saved,
         baseUrl: req.body.baseUrl || saved.baseUrl,
         apiKey: req.body.apiKey || saved.apiKey,
+        network: validateNetwork(req.body.network || saved.network),
       };
     const data = await providers.models(c);
-    res.json({ models: (data.data || []).map((m) => m.id).filter(Boolean) });
+    res.json({
+      models: (data.data || []).map((m) => m.id).filter(Boolean),
+      network: data.network,
+    });
+  });
+  app.post("/api/network/test", async (req, res) => {
+    const { kind, config = {} } = req.body;
+    if (!["speech", "text"].includes(kind)) throw Error("无效的服务类型");
+    const saved = store.settings()[kind];
+    const c = { ...saved };
+    for (const key of kind === "speech"
+      ? ["endpoint", "workspaceId", "region"]
+      : ["baseUrl"])
+      if (config[key] !== undefined) {
+        if (typeof config[key] !== "string") throw Error("配置项必须是文本");
+        c[key] = config[key].trim();
+      }
+    if (config.apiKey) {
+      if (typeof config.apiKey !== "string") throw Error("密钥必须是文本");
+      c.apiKey = config.apiKey;
+    }
+    if (config.clearKey) c.apiKey = "";
+    c.network = validateNetwork(config.network || saved.network);
+    res.json(await providers.test(kind, c));
   });
   app.post("/api/text", async (req, res) => {
     const {
@@ -230,14 +259,11 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
             const parsed = new URL(url);
             if (!["http:", "https:"].includes(parsed.protocol))
               throw Error("音频 URL 协议无效");
-            const a = await fetch(url, {
-              signal: AbortSignal.any([
-                controller.signal,
-                AbortSignal.timeout(90000),
-              ]),
-            });
-            if (!a.ok) throw Error(`音频下载失败 HTTP ${a.status}`);
-            bytes = Buffer.from(await a.arrayBuffer());
+            bytes = await providers.download(
+              config,
+              url,
+              AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]),
+            );
           } else if (r.chunks?.length) bytes = Buffer.concat(r.chunks);
           else throw Error("服务未返回音频");
           if (!bytes.length) throw Error("服务返回空音频");
