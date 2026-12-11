@@ -1,0 +1,26 @@
+{
+  "name": "qianwen-audio-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite --host 127.0.0.1\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "voices:import": "python scripts/import-voices.py",
+    "voices:download": "node scripts/download-voices.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.0"
+  }
+}

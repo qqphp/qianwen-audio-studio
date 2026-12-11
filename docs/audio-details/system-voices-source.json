@@ -1,0 +1,2227 @@
+{
+  "source": "https://docs.bailian.console.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list",
+  "verified": "2026-12-11",
+  "tables": [
+    {
+      "rows": [
+        {
+          "cells": [
+            "名称",
+            "性别",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "名称: 龙安灵心_v3.1voice 参数: longanlingxin_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9279.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9278.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f927f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 许南川voice 参数: xunanchuan_v3.1",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f927e.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f927d.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f927c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安欢_v3.1voice 参数: longanhuan_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9273.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9272.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9271.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安风悦_v3.1voice 参数: longanfengyue_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9270.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9277.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9276.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "音色信息",
+            "性别",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "名称: 龙安欢_v3.1voice 参数: longanhuan_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ced.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cec.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce3.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce2.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安灵心_v3.1voice 参数: longanlingxin_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce1.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce0.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce7.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce6.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce5.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安风悦_v3.1voice 参数: longanfengyue_v3.1",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9ce4.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cfb.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cfa.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 许南川voice 参数: xunanchuan_v3.1",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf9.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf8.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cff.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cfe.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "音色信息",
+            "性别",
+            "声线特质",
+            "适用场景",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "名称: 于小云voice 参数: yuxiaoyun_v3.1",
+            "女",
+            "元气、亲切、自然",
+            "广告营销、广播、客服助手、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cfd.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 乔小娇voice 参数: qiaoxiaojiao_v3.1",
+            "女",
+            "俏丽、可爱",
+            "广告营销、客服助手、有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cfc.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 夏小晨voice 参数: xiaxiaochen_v3.1",
+            "女",
+            "元气、明亮",
+            "广告营销、有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf2.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 安明远voice 参数: anmingyuan_v3.1",
+            "男",
+            "清亮、自然",
+            "广告营销、有声书、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf1.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 温怀清voice 参数: wenhuaiqing_v3.1",
+            "女",
+            "清亮、柔和",
+            "儿童故事、客服助手、广告营销、新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf0.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 安小岚voice 参数: anxiaolan_v3.1",
+            "女",
+            "清甜、纯净",
+            "有声书、客服助手、旁白、新闻播报、广告营销",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf7.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 谢舒柔voice 参数: xieshurou_v3.1",
+            "女",
+            "柔和、自然、知性",
+            "有声书、客服助手、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9cf5.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 白清岚voice 参数: baiqinglan_v3.1",
+            "女",
+            "明亮、清纯",
+            "语音助手、客服助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 许玉远voice 参数: xuyuyuan_v3.1",
+            "女",
+            "知性、成熟、质感",
+            "广告营销、新闻播报、旁白、客服助手、有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 安若柔voice 参数: anruorou_v3.1",
+            "女",
+            "气声、知性",
+            "旁白、语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c09.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 闻怀之voice 参数: wenhuaizhi_v3.1",
+            "女",
+            "稳重、成熟",
+            "有声书、新闻播报、广告营销、客服助手、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c08.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 萧行之voice 参数: xiaoxingzhi_v3.1",
+            "女",
+            "端庄、贵气",
+            "新闻播报、有声书、旁白、客服助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 顾云舒voice 参数: guyunshu_v3.1",
+            "女",
+            "成熟、稳重",
+            "音乐电台、客服助手、有声书、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 霍拙石voice 参数: huozhuoshi_v3.1",
+            "男",
+            "清亮",
+            "有声书、广告营销、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 叶清禾voice 参数: yeqinghe_v3.1",
+            "女",
+            "亲切、温柔",
+            "有声书、广告营销、旁白、客服助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c0c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 云欢欢voice 参数: yunhuanhuan_v3.1",
+            "女",
+            "高亢、热情",
+            "有声书、旁白、客服助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c03.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 徐小俏voice 参数: xuxiaoqiao_v3.1",
+            "女",
+            "自然、俏皮",
+            "有声书、旁白、客服助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c02.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 白安然voice 参数: baianran_v3.1",
+            "女",
+            "低沉、浑厚、气声",
+            "配音讲解、有声书、旁白",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c01.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 许言初voice 参数: xuyanchu_v3.1",
+            "女",
+            "沉稳、磁性",
+            "新闻播报、有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c00.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 叶知晴voice 参数: yezhiqing_v3.1",
+            "女",
+            "轻快、自然",
+            "儿童故事、客服助手、语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c05.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 安迪voice 参数: andi_v3.1",
+            "男",
+            "ABC口音",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 安语晴voice 参数: anyuqing_v3.1",
+            "女",
+            "甜妹",
+            "语音助手、旁白、新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 林小灵voice 参数: linxiaoling_v3.1",
+            "女",
+            "甜妹",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c1.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙菲菲_v3.1voice 参数: longfeifei_v3.1",
+            "女",
+            "甜妹",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c0.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙婧_v3.1voice 参数: longjing_v3.1",
+            "女",
+            "质感、沉稳",
+            "新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c7.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙嫱_v3.1voice 参数: longqiang_v3.1",
+            "女",
+            "浪漫、风情",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c6.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙颜_v3.1voice 参数: longyan_v3.1",
+            "女",
+            "温暖、自然、亲切",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c5.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙小白_v3.1voice 参数: longxiaobai_v3.1",
+            "女",
+            "磁性、质感",
+            "新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93c4.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙悦_v3.1voice 参数: longyue_v3.1",
+            "女",
+            "温暖、磁性",
+            "有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93db.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙橙_v3.1voice 参数: longcheng_v3.1",
+            "男",
+            "智慧、磁性",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93da.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙老铁_v3.1voice 参数: longlaotie_v3.1",
+            "男",
+            "东北、直率",
+            "方言",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d9.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙邵_v3.1voice 参数: longshao_v3.1",
+            "男",
+            "积极、元气",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d8.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙书_v3.1voice 参数: longshu_v3.1",
+            "男",
+            "沉稳、磁性",
+            "新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93df.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙泽_v3.1voice 参数: longze_v3.1",
+            "男",
+            "温暖、元气、自然",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93de.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙浩_v3.1voice 参数: longhao_v3.1",
+            "男",
+            "多情、忧郁",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93dd.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙津_v3.1voice 参数: longjin_v3.1",
+            "男",
+            "优雅、温润",
+            "诗词朗诵",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93dc.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙楠_v3.1voice 参数: longnan_v3.1",
+            "男",
+            "睿智",
+            "有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d3.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙硕_v3.1voice 参数: longshuo_v3.1",
+            "男",
+            "博才、干练",
+            "新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d2.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙天_v3.1voice 参数: longtian_v3.1",
+            "男",
+            "磁性、理智",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d1.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙小诚_v3.1voice 参数: longxiaocheng_v3.1",
+            "男",
+            "磁性、低音",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d0.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙可_v3.1voice 参数: longke_v3.1",
+            "儿童",
+            "懵懂",
+            "童声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d7.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Bella_v3.1voice 参数: loongbella_v3.1",
+            "女",
+            "干练、磁性、知性",
+            "英文、新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d6.wav",
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93d5.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "音色信息",
+            "性别",
+            "口音",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "名称: Emilyvoice 参数: Emily_v3.1",
+            "女",
+            "英式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c19.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Lunavoice 参数: Luna_v3.1",
+            "女",
+            "英式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c18.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Ericvoice 参数: Eric_v3.1",
+            "男",
+            "英式男声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Lucavoice 参数: Luca_v3.1",
+            "男",
+            "英式男声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Abbyvoice 参数: Abby_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Annievoice 参数: Annie_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c1c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Avavoice 参数: Ava_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c13.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Bethvoice 参数: Beth_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c12.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Bettyvoice 参数: Betty_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c11.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Callyvoice 参数: Cally_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c10.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Cindyvoice 参数: Cindy_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c17.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Donnavoice 参数: Donna_v3.1",
+            "女",
+            "美式女声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c16.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Andyvoice 参数: Andy_v3.1",
+            "男",
+            "美式男声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c15.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Brianvoice 参数: Brian_v3.1",
+            "男",
+            "美式男声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c14.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: Davidvoice 参数: David_v3.1",
+            "男",
+            "美式男声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2b.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "音色信息",
+            "性别",
+            "声线特质",
+            "适用场景",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "名称: 龙安元妃_v3.1voice 参数: longanyuanfei_v3.1",
+            "女",
+            "高傲妃子音",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙杰力豆_v3.1voice 参数: longjielidou_v3.1",
+            "男",
+            "天真男童音",
+            "儿童陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c29.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安灵希_v3.1voice 参数: longanlingxi_v3.1",
+            "女",
+            "可爱甜美音",
+            "社交陪伴（精品中文）",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙火火_v3.1voice 参数: longhuohuo_v3.1",
+            "男",
+            "顽皮少年音",
+            "角色音",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c28.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙应桃_v3.1voice 参数: longyingtao_v3.1",
+            "女",
+            "温柔淡定女",
+            "客服",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安雅_v3.1voice 参数: longanya_v3.1",
+            "女",
+            "高雅气质女",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙婉_v3.1voice 参数: longwan_v3.1",
+            "女",
+            "细腻柔声女",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c2c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙星_v3.1voice 参数: longxing_v3.1",
+            "女",
+            "温婉邻家女",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c23.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙华_v3.1voice 参数: longhua_v3.1",
+            "女",
+            "元气甜美女",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c22.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙寒_v3.1voice 参数: longhan_v3.1",
+            "男",
+            "温暖痴情男",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c21.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安智_v3.1voice 参数: longanzhi_v3.1",
+            "男",
+            "睿智轻熟男",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c20.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙哲_v3.1voice 参数: longzhe_v3.1",
+            "男",
+            "呆板大暖男",
+            "社交陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c27.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安洋_v3.1voice 参数: longanyang_v3.1",
+            "男",
+            "阳光大男孩",
+            "社交陪伴（标杆音色）",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c26.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 李白_v3.1voice 参数: libai_v3.1",
+            "男",
+            "古代诗仙男",
+            "诗词朗诵",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c25.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙铃_v3.1voice 参数: longling_v3.1",
+            "女",
+            "稚气呆板女",
+            "童声",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c24.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙牛牛_v3.1voice 参数: longniuniu_v3.1",
+            "男",
+            "阳光男童声",
+            "消费电子-儿童有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙闪闪_v3.1voice 参数: longshanshan_v3.1",
+            "男",
+            "戏剧化童声",
+            "消费电子-儿童有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙泡泡_v3.1voice 参数: longpaopao_v3.1",
+            "女",
+            "飞天泡泡音",
+            "消费电子-儿童陪伴",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c39.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: loongstella_v3.1voice 参数: loongstella_v3.1",
+            "女",
+            "飒爽利落女",
+            "新闻播报",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c38.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙媛_v3.1voice 参数: longyuan_v3.1",
+            "女",
+            "温暖治愈女",
+            "有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙妙_v3.1voice 参数: longmiao_v3.1",
+            "女",
+            "抑扬顿挫女",
+            "有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙三叔_v3.1voice 参数: longsanshu_v3.1",
+            "男",
+            "沉稳质感男",
+            "有声书",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安莉_v3.1voice 参数: longanli_v3.1",
+            "女",
+            "利落从容女",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c3c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安温_v3.1voice 参数: longanwen_v3.1",
+            "女",
+            "优雅知性女",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c33.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安朗_v3.1voice 参数: longanlang_v3.1",
+            "男",
+            "清爽利落男",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c32.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙小夏_v3.1voice 参数: longxiaoxia_v3.1",
+            "女",
+            "沉稳权威女",
+            "语音助手",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c31.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称: 龙安冲_v3.1voice 参数: longanchong_v3.1",
+            "男",
+            "激情推销男",
+            "直播带货",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9c30.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "音色信息",
+            "语种",
+            "性别",
+            "特性支持",
+            "试听"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "音色名称: Zora本地名称: Зораvoice 参数: qwen-audio-3.1-tts-flash-zora_bg",
+            "保加利亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93fd.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Linde本地名称: Lindevoice 参数: qwen-audio-3.1-tts-flash-linde_nl",
+            "荷兰语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93fe.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Hajnal本地名称: Hajnalvoice 参数: qwen-audio-3.1-tts-flash-hajnal_hu",
+            "匈牙利语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93ff.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Senin本地名称: Seninvoice 参数: qwen-audio-3.1-tts-flash-senin_ro",
+            "罗马尼亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93fc.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Birk本地名称: Birkvoice 参数: qwen-audio-3.1-tts-flash-birk_da",
+            "丹麦语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f3.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Lipa本地名称: Lipavoice 参数: qwen-audio-3.1-tts-flash-lipa_hr",
+            "克罗地亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f2.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Avgi本地名称: Αυγήvoice 参数: qwen-audio-3.1-tts-flash-avgi_el",
+            "希腊语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f1.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Jitrenka本地名称: Jitřenkavoice 参数: qwen-audio-3.1-tts-flash-jitrenka_cs",
+            "捷克语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f0.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Solglimt本地名称: Solglimtvoice 参数: qwen-audio-3.1-tts-flash-solglimt_nn",
+            "挪威语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f7.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Glimma本地名称: Glimmavoice 参数: qwen-audio-3.1-tts-flash-glimma_sv",
+            "瑞典语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f6.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Svar本地名称: स्वरvoice 参数: qwen-audio-3.1-tts-flash-svar_hi",
+            "印地语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f5.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Iskra本地名称: Iskravoice 参数: qwen-audio-3.1-tts-flash-iskra_sk",
+            "斯洛伐克语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f93f4.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Aava本地名称: Aavavoice 参数: qwen-audio-3.1-tts-flash-aava_fi",
+            "芬兰语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Sahar本地名称: سحرvoice 参数: qwen-audio-3.1-tts-flash-sahar_ur",
+            "乌尔都语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Jasna本地名称: Јаснаvoice 参数: qwen-audio-3.1-tts-flash-jasna_sr",
+            "塞尔维亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9309.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Brisa本地名称: Brisavoice 参数: qwen-audio-3.1-tts-flash-brisa_es_mx",
+            "墨西哥西班牙语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9308.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Ausra本地名称: Aušravoice 参数: qwen-audio-3.1-tts-flash-ausra_lt",
+            "立陶宛语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Rasa本地名称: Rasavoice 参数: qwen-audio-3.1-tts-flash-rasa_lv",
+            "拉脱维亚语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Deniz本地名称: Denizvoice 参数: qwen-audio-3.1-tts-flash-deniz_tr",
+            "土耳其语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Ava本地名称: آواvoice 参数: qwen-audio-3.1-tts-flash-ava_fa",
+            "波斯语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f930c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Or本地名称: אורvoice 参数: qwen-audio-3.1-tts-flash-or_he",
+            "希伯来语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9303.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Ayalguu本地名称: Аялгууvoice 参数: qwen-audio-3.1-tts-flash-ayalguu_mn",
+            "蒙古语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9302.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zarja本地名称: Zarjavoice 参数: qwen-audio-3.1-tts-flash-zarja_sl",
+            "斯洛文尼亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9301.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Ishiq本地名称: İşıqvoice 参数: qwen-audio-3.1-tts-flash-ishiq_az",
+            "阿塞拜疆语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9300.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zorza本地名称: Zorzavoice 参数: qwen-audio-3.1-tts-flash-zorza_pl",
+            "波兰语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9307.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Alba本地名称: Albavoice 参数: qwen-audio-3.1-tts-flash-alba_ca",
+            "加泰罗尼亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9306.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Romduol本地名称: រំដួលvoice 参数: qwen-audio-3.1-tts-flash-romduol_km",
+            "高棉语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9305.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Aurora本地名称: Auroravoice 参数: qwen-audio-3.1-tts-flash-aurora_pt_br",
+            "巴西葡萄牙语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9304.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Dao本地名称: ດາວvoice 参数: qwen-audio-3.1-tts-flash-dao_lo",
+            "老挝语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Tsiskari本地名称: ცისკარიvoice 参数: qwen-audio-3.1-tts-flash-tsiskari_ka",
+            "格鲁吉亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Lente本地名称: Lentevoice 参数: qwen-audio-3.1-tts-flash-lente_af",
+            "南非荷兰语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9319.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Kiran本地名称: किरणvoice 参数: qwen-audio-3.1-tts-flash-kiran_ne",
+            "尼泊尔语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9318.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zorka本地名称: Зоркаvoice 参数: qwen-audio-3.1-tts-flash-zorka_be",
+            "白俄罗斯语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Nilaav本地名称: നിലാവ്voice 参数: qwen-audio-3.1-tts-flash-nilaav_ml",
+            "马拉雅拉姆语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Staer本地名称: Stärvoice 参数: qwen-audio-3.1-tts-flash-staer_lb",
+            "卢森堡语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Drita本地名称: Dritavoice 参数: qwen-audio-3.1-tts-flash-drita_sq",
+            "阿尔巴尼亚语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f931c.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Nila本地名称: நிலாvoice 参数: qwen-audio-3.1-tts-flash-nila_ta",
+            "泰米尔语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9313.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Aruna本地名称: අරුණvoice 参数: qwen-audio-3.1-tts-flash-aruna_si",
+            "僧伽罗语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9312.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Vennela本地名称: వెన్నెలvoice 参数: qwen-audio-3.1-tts-flash-vennela_te",
+            "泰卢固语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9311.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Sade本地名称: Sädevoice 参数: qwen-audio-3.1-tts-flash-sade_et",
+            "爱沙尼亚语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9310.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Bituon本地名称: Bituonvoice 参数: qwen-audio-3.1-tts-flash-bituon_ceb",
+            "宿务语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9317.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Vedrina本地名称: Vedrinavoice 参数: qwen-audio-3.1-tts-flash-vedrina_bs",
+            "波斯尼亚语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9316.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: LaYaung本地名称: လရောင်voice 参数: qwen-audio-3.1-tts-flash-layaung_my",
+            "缅甸语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9315.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Luys本地名称: Լույսvoice 参数: qwen-audio-3.1-tts-flash-luys_hy",
+            "亚美尼亚语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9314.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Lumen本地名称: Lumenvoice 参数: qwen-audio-3.1-tts-flash-lumen_la",
+            "拉丁语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f932b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Birta本地名称: Birtavoice 参数: qwen-audio-3.1-tts-flash-birta_is",
+            "冰岛语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f932a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zerniq本地名称: Żerniqvoice 参数: qwen-audio-3.1-tts-flash-zerniq_mt",
+            "马耳他语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9329.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Nuru本地名称: Nuruvoice 参数: qwen-audio-3.1-tts-flash-nuru_sw",
+            "斯瓦希里语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9328.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Arai本地名称: Арайvoice 参数: qwen-audio-3.1-tts-flash-arai_kk",
+            "哈萨克语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f932f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zetwal本地名称: Zetwalvoice 参数: qwen-audio-3.1-tts-flash-zetwal_crs",
+            "塞舌尔克里奥尔语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f932e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Zoria本地名称: Зоряvoice 参数: qwen-audio-3.1-tts-flash-zoria_uk",
+            "乌克兰语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f932d.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Nagi本地名称: 凪voice 参数: qwen-audio-3.1-tts-flash-nagi_ja",
+            "日语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9062.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Haneul本地名称: 하늘voice 参数: qwen-audio-3.1-tts-flash-haneul_ko",
+            "韩语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9061.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Aube本地名称: Aubevoice 参数: qwen-audio-3.1-tts-flash-aube_fr",
+            "法语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9060.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Lerche本地名称: Lerchevoice 参数: qwen-audio-3.1-tts-flash-lerche_de",
+            "德语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9067.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Veter本地名称: Ветерvoice 参数: qwen-audio-3.1-tts-flash-veter_ru",
+            "俄语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f907b.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Rugiada本地名称: Rugiadavoice 参数: qwen-audio-3.1-tts-flash-rugiada_it",
+            "意大利语",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9066.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Albor本地名称: Alborvoice 参数: qwen-audio-3.1-tts-flash-albor_es",
+            "西班牙语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9065.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Farol本地名称: Farolvoice 参数: qwen-audio-3.1-tts-flash-farol_pt",
+            "葡萄牙语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9064.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Naseem本地名称: نسيمvoice 参数: qwen-audio-3.1-tts-flash-naseem_ar",
+            "阿拉伯语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9079.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Embun本地名称: Embunvoice 参数: qwen-audio-3.1-tts-flash-embun_id",
+            "印尼语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f907f.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: May本地名称: Mâyvoice 参数: qwen-audio-3.1-tts-flash-may_vi",
+            "越南语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f907a.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Bayu本地名称: Bayuvoice 参数: qwen-audio-3.1-tts-flash-bayu_ms",
+            "马来语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f9078.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Sailom本地名称: สายลมvoice 参数: qwen-audio-3.1-tts-flash-sailom_th",
+            "泰语",
+            "男",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f907e.wav"
+          ]
+        },
+        {
+          "cells": [
+            "音色名称: Hiraya本地名称: Hirayavoice 参数: qwen-audio-3.1-tts-flash-hiraya_tl",
+            "菲律宾语（他加禄语）",
+            "女",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/audios/6a4b3c2d1e0f907c.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "适用场景",
+            "音色信息",
+            "特性支持",
+            "音频试听（右键保存音频）"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "社交陪伴（旗舰音色）",
+            "名称：龙安灵心voice参数：longanlingxin特质：知心温暖音年龄：25岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/deqsie/01_longanlingxin.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙安鲁风voice参数：longanlufeng特质：明亮开朗音年龄：25岁性别：男语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/tpgsdv/02_longanlufeng.wav"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "cells": [
+            "适用场景",
+            "音色信息",
+            "特性支持",
+            "音频试听（右键保存音频）"
+          ],
+          "audio": []
+        },
+        {
+          "cells": [
+            "社交陪伴（精品中文）",
+            "名称：龙安风悦voice参数：longanfengyue特质：自然亲切音年龄：30岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/djxajf/03_longanfengyue.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙安元妃voice参数：longanyuanfei特质：高傲妃子音年龄：30岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/lnyaxv/04_longanyuanfei.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙安灵希voice参数：longanlingxi特质：可爱甜美音年龄：25岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/pfkypj/05_longanlingxi.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙安小昕voice参数：longanxiaoxin特质：亲切活泼音年龄：22岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/msjxqk/07_longanxiaoxin.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙安欢voice参数：longanhuan_v3.6年龄：25岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/glwaer/09_longanhuan.wav"
+          ]
+        },
+        {
+          "cells": [
+            "儿童陪伴/智能玩具（精品儿童）",
+            "名称：龙杰力豆voice参数：longjielidou_v3.6特质：天真男童年龄：5岁性别：男语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/wirytn/08_longjielidou.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙泡泡voice参数：longpaopao_v3.6特质：软糯可爱音年龄：5岁性别：女语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/nrgkjo/13_longpaopao.wav"
+          ]
+        },
+        {
+          "cells": [
+            "角色音/游戏（精品中文）",
+            "名称：龙火火voice参数：longhuohuo_v3.6特质：顽皮少年音年龄：8岁性别：男语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/efdgqh/11_longhuohuo.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：龙川叔voice参数：longchuanshu_v3.6特质：川普大叔音年龄：40岁性别：男语言：中文（普通话）、英文",
+            "SSML: 支持指令控制: 支持时间戳: 支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/makxfd/12_longchuanshu.wav"
+          ]
+        },
+        {
+          "cells": [
+            "社交陪伴/语音助手（精品英文）",
+            "名称：loongmaryvoice参数：loongmary特质：温暖英音年龄：20岁性别：女语言：英文",
+            "SSML: 不支持指令控制: 不支持时间戳: 不支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/wpitzn/01_loongmary.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：loongevavoice参数：loongeva_v3.6特质：高智美音年龄：28岁性别：女语言：英文",
+            "SSML: 不支持指令控制: 不支持时间戳: 不支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/xajwqw/02_loongeva.wav"
+          ]
+        },
+        {
+          "cells": [
+            "名称：loongJohnvoice参数：loongjohn特质：沉稳亲切美音年龄：28岁性别：男语言：英文",
+            "SSML: 不支持指令控制: 不支持时间戳: 不支持",
+            ""
+          ],
+          "audio": [
+            "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260706/pwxpto/03_loongjohn_1.wav"
+          ]
+        }
+      ]
+    }
+  ]
+}
