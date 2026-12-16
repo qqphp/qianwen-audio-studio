@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   AudioLines,
   FileAudio,
@@ -1180,6 +1182,7 @@ function App() {
     [jobs, setJobs] = useState([]),
     [logs, setLogs] = useState([]),
     [guide, setGuide] = useState(""),
+    [guideView, setGuideView] = useState("markdown"),
     [busy, setBusy] = useState(false),
     [toast, setToast] = useState(null),
     [picker, setPicker] = useState(null),
@@ -2264,7 +2267,23 @@ function App() {
               <p className="muted">
                 AI 编排时会自动读取这份资料，实际参数与音色仍由服务端校验。
               </p>
-              <pre className="guide-text">{guide || "正在加载资料…"}</pre>
+              <div className="workspace-tabs" role="group" aria-label="指南查看方式">
+                <button className={guideView === "markdown" ? "active" : ""}
+                  aria-pressed={guideView === "markdown"} onClick={() => setGuideView("markdown")}>
+                  Markdown
+                </button>
+                <button className={guideView === "source" ? "active" : ""}
+                  aria-pressed={guideView === "source"} onClick={() => setGuideView("source")}>
+                  原文
+                </button>
+              </div>
+              {!guide ? <p className="muted">正在加载资料…</p> : guideView === "source" ? (
+                <pre className="guide-text">{guide}</pre>
+              ) : (
+                <div className="guide-markdown">
+                  <Markdown remarkPlugins={[remarkGfm]}>{guide}</Markdown>
+                </div>
+              )}
             </section>
           )}
           <footer className="page-footer">

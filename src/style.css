@@ -1595,6 +1595,60 @@ audio {
   overflow-wrap: anywhere;
   margin: 25px 0;
 }
+.guide-markdown {
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.guide-markdown h1,
+.guide-markdown h2,
+.guide-markdown h3 {
+  line-height: 1.5;
+  margin: 28px 0 14px;
+}
+.guide-markdown h1 { font-size: 24px; }
+.guide-markdown h2 { font-size: 20px; }
+.guide-markdown h3 { font-size: 16px; }
+.guide-markdown > :first-child { margin-top: 0; }
+.guide-markdown a { color: var(--purple); text-decoration: underline; }
+.guide-markdown code {
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  background: #f6f7fb;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.guide-markdown pre {
+  overflow-x: auto;
+  background: #f6f7fb;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  line-height: 1.7;
+}
+.guide-markdown pre code { padding: 0; }
+.guide-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.guide-markdown th,
+.guide-markdown td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  min-width: 120px;
+}
+.guide-markdown th { background: #f6f7fb; }
+.guide-markdown blockquote {
+  margin-left: 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--purple);
+  color: var(--muted);
+}
 .modal-backdrop {
   position: fixed;
   inset: 0;
