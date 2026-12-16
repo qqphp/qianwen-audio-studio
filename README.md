@@ -1,27 +1,48 @@
 # 千问语音工作站
 
-面向个人本机的 Qwen-Audio-TTS 配音工作台。React 前端、Node.js/Express 本地服务、SQLite 持久化。支持 3.1 / 3.0 的 flash / plus 四种模型。
+用 Qwen-Audio-TTS 给文章和多角色对白配音。在本机逐段选音色、调语速、试听，满意后下载单段音频或合并成 WAV。
 
-## 启动
+[快速启动](#快速启动) · [首次配音](#生成第一句) · [配音方式](#选择配音方式) · [配音指南](docs/qwen-audio-guide.md)
 
-需要 Node.js **24 或更高版本**。多段合并需要可在 PATH 中执行的 FFmpeg；没有 FFmpeg 时仍可逐段生成和下载。
+[![模型配音编辑器中，旁白和小女孩各有独立的音色、情感标签和生成按钮](assets/readme/segments.png)](assets/readme/segments.png)
+
+**《雨夜来信》** · 本地模拟脚本示例。旁白的台词标记为 `[serious]`，小女孩的问句标记为 `[curious]`。想换一种语气，可以只重做第二段。
+
+## 快速启动
+
+需要 **Node.js 24+**。合并多段音频还需将 **FFmpeg** 加入 PATH，单段生成和下载可直接使用。
+
+**Windows** 用户可双击 [start-service.cmd](start-service.cmd) 安装缺失依赖、构建并打开工作站。关闭浏览器后服务仍在运行，双击 [stop-service.cmd](stop-service.cmd) 停止。
+
+**命令行** 用户在项目根目录运行以下命令，然后打开 [本地工作站](http://127.0.0.1:3001)。
 
 ```powershell
 npm install
-npm run voices:download
 npm run build
 npm start
 ```
 
-打开 [http://127.0.0.1:3001](http://127.0.0.1:3001)。开发模式执行 `npm run dev`，前端地址为 [http://127.0.0.1:5173](http://127.0.0.1:5173)，API 为 3001。
+<details>
+<summary>Windows 后台服务与自定义端口</summary>
 
-Windows 下也可以双击根目录的 **`start-service.cmd`** 启动服务并打开浏览器，双击 **`stop-service.cmd`** 停止。启动会检查 Node.js 版本、在缺少依赖时安装依赖，并重新构建前端；服务在后台运行，关闭浏览器或启动窗口不会停止服务。重复启动不会创建第二个服务。日志与进程记录保存在 `data/service-3001.*`，停止时验证项目路径及进程身份，不会按端口批量结束其他 Node.js 程序。
+启动脚本检查 Node.js 版本，重复启动会复用服务。默认日志和进程记录在 `data/service-3001.*`。停止前会核对项目路径和进程身份。
 
 命令行也可使用 `powershell -ExecutionPolicy Bypass -File scripts/start-service.ps1` / `scripts/stop-service.ps1`。两者均支持 `-Port 3005` 指定端口（启动与停止须保持一致）；启动脚本额外支持 `-OpenBrowser`。脚本也能识别和停止通过 `npm start` 启动的当前项目服务；开发模式的 Vite 与 watch 进程请在原终端按 Ctrl+C 结束。
 
-本机已提供的基础试听文件在 `docs/audio-details/play-sample`，下载的系统音色在 `docs/audio-details/system-samples`。音频体积较大，不进入 Git；`voices:download` 会补齐缺失的基础试听并下载 192 个系统样本，已有文件会跳过。也可以在「音频试听」页面点击「下载缺失样本」，查看就绪数量和基础音色包下载流量；下载失败后可重试，已有样本会保留。刷新页面后仍可查看后台下载进度。首次下载基础音色包可能需要较长时间和数百 MB 存储空间。音色样本来自阿里云官方，仅用于音色评估，其使用条件以供应商约定为准。
+</details>
 
-## 首次配置
+## 生成第一句
+
+**编辑器在本机运行，合成时会把文稿发送到配置的语音服务，可能产生费用。** 单句配音只需语音服务的 API Key。
+
+1. 打开 **设置 → 语音配置**，填写请求地址、业务空间 ID、地域和 API Key，点击 **保存配置**。默认地址会替换 `{WorkspaceId}` 和 `{Region}`，也可填写完整网关地址。
+2. 进入 **单句配音**，输入“雨停了，窗外亮起一盏灯。”，选择模型和音色。
+3. 点击 **生成音频**，在 **生成结果** 中试听或下载。
+
+想先听音色？在 **音频试听** 中点击 **下载缺失样本**，或运行 `npm run voices:download`。首次下载基础音色包可能占用数百 MB，重试时会跳过已有文件。
+
+<details>
+<summary>代理设置、连接测试与请求日志</summary>
 
 「设置 → 网络配置」为语音服务和文本模型分别提供三种模式：**跟随系统代理**（默认，每次请求读取 Windows 当前的静态代理开关/地址和绕过列表）、**直接连接**、**指定代理**（HTTP/HTTPS 地址，例如 `http://127.0.0.1:7890`）。旧配置自动使用默认模式，原有密钥保留。修改后保存立即生效，无需重启。
 
@@ -29,47 +50,69 @@ Windows 下也可以双击根目录的 **`start-service.cmd`** 启动服务并�
 
 连接测试使用当前表单和已保存的密钥，不保存修改：文本模型测试 GET `/models`；语音测试 GET 合成地址，不发送生成正文。语音接口返回 400/405/415/422 时仅说明网络可达，不代表已验证合成权限或音质。获取模型与连接测试只有在系统代理发生连接故障时才尝试一次备用直连；收到 HTTP 错误（如 401）不会切换连接，所有付费 POST 均不会自动重发。生成音频的下载也使用语音服务的网络设置。请求日志显示实际连接方式、代理地址、备用尝试及具体网络错误。
 
-1. 打开「设置 → 语音配置」，填写请求地址、业务空间 ID、地域与对应的 API Key。默认地址支持 `{WorkspaceId}`、`{Region}` 自动替换，也接受完整网关地址。
-2. 如需 AI 整理、拆分或模型配音，在「模型配置」填写 OpenAI 兼容服务 Base URL（含 `/v1`）与密钥，点击「获取模型」后选择模型，也可直接输入模型 ID。
-3. 在「音频试听」按模型查看系统/基础音色，先试听，再开始创作。音色筛选会保留模型归属，生成时会校验地域与控制能力。
+**请求日志**：记录语音生成、文本处理、模型获取的请求/响应、状态、HTTP 码、耗时与错误，支持筛选、展开、导出和清空。
 
-## 创作流程
+</details>
 
-- **全文配音**：输入或导入 TXT/Markdown 文稿；可启用 AI 文稿处理，先整理、审核，再生成。
-- **单句配音**：单行正文，支持快速插入情感标签与全部声音参数。
-- **精细配音**：AI 拆分或手动添加片段；逐段设置角色、正文、音色、模型、格式、采样率、速度、音调、音量、语种、指令与高级参数；支持排序和单段生成。
-- **模型配音**：提供原文及人物/效果要求，模型读取完整配音指南和本次可用音色，生成固定格式脚本；可逐段编辑或修改 JSON，确认审核后合成。
-- **生成结果**：查看进度、取消任务，试听或下载每段及合并音频；失败可重试未完成片段，也可单段重做；ZIP 包含脚本、音频和可用的时间戳文件。
-- **历史记录**：按四种创作类型筛选，搜索正文，恢复编辑、下载、重试或删除作品。
-- **请求日志**：记录语音生成、文本处理、模型获取的请求/响应、状态、HTTP 码、耗时与错误，支持筛选、展开、导出和清空。
+## 选择配音方式
 
-所有 input 合成参数均有控件：`voice`、`text`、`format`、`sample_rate`、`bit_rate`（Opus）、`volume`、`rate`、`pitch`、`seed`、`language_hints`、`instruction`、`enable_ssml`、`word_timestamp_enabled`、`hot_fix`、`enable_markdown_filter`、`enable_aigc_tag`、`aigc_propagator`、`aigc_propagate_id`。时间戳选项自动启用 SSE；普通任务使用非流式 HTTP。PCM 下载保留原始文件，试听自动补 WAV 容器。
+| 入口 | 适用场景与操作 |
+| --- | --- |
+| **单句配音** | 试一句台词。插入情感标签，调整语速、音调和音量 |
+| **全文配音** | 朗读文章。粘贴文本或导入 TXT、Markdown，可先用 AI 整理再审核 |
+| **精细配音** | 逐段打磨对白。手动添加或用 AI 拆分，逐段选角色和音色，调整顺序或单独重做 |
+| **模型配音** | 按人物要求编排。输入原文和配音构想，逐段审核生成的脚本，也可直接编辑 JSON |
 
-## 配音资料和脚本
+使用 AI 整理、拆分或模型配音前，在 **设置 → 模型配置** 填入 OpenAI 兼容服务的 Base URL（含 `/v1`）和密钥，获取并选择模型，或直接输入模型 ID。编排时会向文本模型提供文稿、[配音指南](docs/qwen-audio-guide.md)和可用音色。
 
-完整说明见 [docs/qwen-audio-guide.md](docs/qwen-audio-guide.md)，工作站「使用指南」也可查阅和下载。资料包括模型音色匹配、地域、语言和发音、Markdown、指令、方言、全部情感/副语言标签、SSML、LaTeX、SSE、复刻/设计音色、脚本格式和排错。模型每次编排会读取此文档，而非依赖其记忆。
+**导出与重做** · 在生成结果中下载单段、合并音频或 ZIP。ZIP 包含脚本、音频和可用的时间戳文件。在历史记录中按类型或正文查找作品，可恢复编辑、重做单段或重试未完成片段。
 
-`shared/voices.json` 包含 1,365 条模型/音色记录：3.0 基础音色各 597 条，3.0 plus 系统 2 条，3.0 flash 系统 12 条，3.1 plus 系统 4 条，3.1 flash 系统 153 条。系统音色来源快照位于 `docs/audio-details/system-voices-source.json`，下载核验报告位于同目录。更新 Excel 后执行 `python -m pip install openpyxl`、`npm run voices:import`、`npm run voices:download` 重新导入。导入不会修改 Excel。
+**任务限制** · 每次最多 200 段，每段最多 20,000 字。取消后将停止后续片段，已发出的请求仍可能计费。服务重启会中断未完成任务，可从历史记录手动重试。工作站不会自动重发付费生成请求。
+
+<details>
+<summary>支持的模型、音色与合成参数</summary>
+
+支持 Qwen-Audio-TTS 3.1 和 3.0 的 Flash、Plus 四种模型。生成前会校验音色、地域和控制能力。[音色清单](shared/voices.json) 收录 1,365 条模型与音色组合，同一音色可对应多个模型。
+
+可在界面调整以下合成参数。
+
+`voice`、`text`、`format`、`sample_rate`、`bit_rate`（Opus）、`volume`、`rate`、`pitch`、`seed`、`language_hints`、`instruction`、`enable_ssml`、`word_timestamp_enabled`、`hot_fix`、`enable_markdown_filter`、`enable_aigc_tag`、`aigc_propagator`、`aigc_propagate_id`。
+
+时间戳选项自动启用 SSE；普通任务使用非流式 HTTP。PCM 下载保留原始文件，试听自动补 WAV 容器。
+
+[配音指南](docs/qwen-audio-guide.md) 收录情感标签、方言、SSML、发音、脚本格式与排错说明，也可在工作站的「使用指南」中查阅和下载。
+
+</details>
 
 ## 本地数据
+
+服务仅监听 `127.0.0.1`，并检查 Host 和 Origin。**请勿直接暴露到公网。** 已保存的密钥不会出现在请求日志和设置读取响应中，文稿与日志正文仍需妥善保管。
 
 - `data/studio.sqlite`：历史记录、任务状态、脱敏请求日志和加密配置。
 - `data/secret.key`：配置加密的本机密钥。备份或迁移时应与数据库一起保护；同机文件加密不能代替操作系统访问控制。
 - `data/audio/<任务ID>/`：生成音频、PCM 试听副本、合并 WAV、时间戳 JSON。
 - 浏览器 localStorage：四个编辑器的未生成草稿，无 API 密钥。不同端口的草稿互相独立。
 
-服务仅监听 127.0.0.1，并检查 Host / Origin。不要直接将此个人工作站暴露到公网。应用不在请求日志或设置读取响应中返回保存的密钥，但文稿和日志正文仍属于本地内容。`data/`、`.env` 和音频资源目录已忽略，避免误提交到公开仓库。
+## 开发与验证
 
-服务重启会将未完成任务标为中断，可从历史记录重试。取消会阻止后续片段，请求已经发到供应商时可能已计费。应用不会自动重试付费生成请求。单次最多 200 段，每段 20000 字，为工作站的限制；大文稿可先按语义拆分。
-
-## 验证
+React 前端通过 Node.js / Express 本地服务访问 SQLite。运行 `npm run dev` 后打开 [开发界面](http://127.0.0.1:5173)，API 端口为 3001。在原终端按 Ctrl+C 结束开发进程。
 
 ```powershell
+npm run voices:download
 npm test
 npm run build
 npm audit
 ```
 
-测试使用隔离临时目录和本地模拟供应商，不会调用付费 API。覆盖参数/模型/地域校验、全部样本文件、加密配置、模型获取、AI 整理与脚本、四类生成、SSE、时间戳、持久化、合并、取消、失败重试、ZIP 导出和日志脱敏。音色文件验证前请先运行下载命令；合并测试需要 FFmpeg。
+测试使用隔离临时目录和本地模拟服务，不调用付费 API。样本校验需要完整的试听文件，合并测试需要 FFmpeg。
 
-手工界面验收可运行 `node scripts/mock-server.mjs`，打开 3002 端口。该环境使用 `artifacts/qa-data` 和 3003 端口的模拟供应商，与正式 data 隔离。真实上游的账号权限、额度及最终合成效果，需配置你的密钥后实际试听确认。
+<details>
+<summary>手动验收与音色库维护</summary>
+
+构建后运行 `node scripts/mock-server.mjs`，打开 [模拟工作站](http://127.0.0.1:3002)。模拟服务使用端口 3003，数据写入 `artifacts/qa-data`。账号权限、额度与实际音质需通过真实服务确认。
+
+系统音色来源快照位于 `docs/audio-details/system-voices-source.json`，下载核验报告位于同目录。更新 Excel 后执行 `python -m pip install openpyxl`、`npm run voices:import`、`npm run voices:download` 重新导入。导入不会修改 Excel。
+
+基础试听和系统样本分别位于 `docs/audio-details/play-sample` 和 `docs/audio-details/system-samples`，不进入 Git。下载任务可在「音频试听」中查看进度。样本来自阿里云，仅用于音色评估，使用条件以供应商约定为准。
+
+</details>
