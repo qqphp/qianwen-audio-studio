@@ -188,6 +188,8 @@ function SampleDownload() {
     return () => { active = false; clearTimeout(timer); };
   }, []);
   const busy = starting || state?.status === "running";
+  const complete = state && state.completed === state.total;
+  if ((!state && !error) || (!busy && complete)) return null;
   return (
     <div className="sample-download">
       <div className="sample-download-heading">

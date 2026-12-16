@@ -60,9 +60,9 @@ try {
             Write-Host "No managed service for this project is running on port $Port."
         } else {
             # Never kill by port or process name alone: identity was verified above.
-            Stop-Process -Id $existing.ProcessId -ErrorAction Stop
-            Wait-Process -Id $existing.ProcessId -Timeout 15 -ErrorAction SilentlyContinue
-            if (Get-Process -Id $existing.ProcessId -ErrorAction SilentlyContinue) { throw 'Service did not stop within 15 seconds.' }
+            $serviceProcess = Get-Process -Id $existing.ProcessId -ErrorAction Stop
+            Stop-Process -InputObject $serviceProcess -ErrorAction Stop
+            if (!$serviceProcess.WaitForExit(15000)) { throw 'Service did not stop within 15 seconds.' }
             if (Test-Path -LiteralPath $statePath) { Remove-Item -LiteralPath $statePath }
             Write-Host "Stopped Qianwen Audio Studio (PID $($existing.ProcessId))."
         }
