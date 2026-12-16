@@ -2015,3 +2015,8 @@ audio {
     transition: none !important;
   }
 }
+
+.sample-download { padding: 18px; margin-bottom: 20px; border: 1px solid var(--border, #e4e4e7); border-radius: 12px; }
+.sample-download-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sample-download p { margin: 8px 0; font-size: 13px; }
+.sample-download progress { width: 100%; margin-top: 12px; accent-color: var(--accent, #5d6b54); height: 8px; }

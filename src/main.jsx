@@ -171,6 +171,50 @@ function Audio({ src }) {
   return src ? <audio controls preload="none" src={src} /> : null;
 }
 
+function SampleDownload() {
+  const [state, setState] = useState(null);
+  const [error, setError] = useState("");
+  const [starting, setStarting] = useState(false);
+  useEffect(() => {
+    let active = true, timer;
+    async function poll() {
+      try {
+        const value = await api("/samples/download");
+        if (active) { setState(value); setError(""); }
+      } catch (e) { if (active) setError(e.message); }
+      if (active) timer = setTimeout(poll, 1500);
+    }
+    poll();
+    return () => { active = false; clearTimeout(timer); };
+  }, []);
+  const busy = starting || state?.status === "running";
+  return (
+    <div className="sample-download">
+      <div className="sample-download-heading">
+        <div><strong>试听样本</strong><p className="muted">下载到本机，已有样本会跳过。首次下载可能需要数百 MB 空间。</p></div>
+        <Button icon={busy ? Loader2 : Download} disabled={busy || !state}
+          onClick={async () => {
+            setStarting(true); setError("");
+            try { setState(await api("/samples/download", "POST")); }
+            catch (e) { setError(e.message); }
+            finally { setStarting(false); }
+          }}>
+          {busy ? "正在下载…" : state?.status === "error" ? "重试缺失样本" : "下载缺失样本"}
+        </Button>
+      </div>
+      <div role="status" aria-live="polite">
+        {state && <>
+          <progress aria-label="试听样本下载进度" max={state.total || 1} value={state.completed} />
+          <p>已就绪 {state.completed} / {state.total} 个样本{state.phase && ` · ${state.phase}`}</p>
+          {busy && state.phase.startsWith("下载基础") && <p className="muted">音色包已接收 {(state.bytes / 1048576).toFixed(1)} MB{state.totalBytes > 0 && ` / ${(state.totalBytes / 1048576).toFixed(1)} MB`}</p>}
+          {state.status === "error" && <p className="error">仍缺少 {state.failed} 个样本。{state.errors[0]}</p>}
+        </>}
+        {error && <p className="error">{error}</p>}
+      </div>
+    </div>
+  );
+}
+
 function VoiceLibrary({
   voices,
   model = MODELS[0],
@@ -202,6 +246,7 @@ function VoiceLibrary({
   useEffect(() => setPage(1), [selectedModel, query, category, gender]);
   return (
     <div className="voice-library">
+      <SampleDownload />
       <div className="library-tools">
         <div className="search">
           <Search size={17} />

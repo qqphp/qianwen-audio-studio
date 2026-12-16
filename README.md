@@ -19,7 +19,7 @@ Windows 下也可以双击根目录的 **`start-service.cmd`** 启动服务并�
 
 命令行也可使用 `powershell -ExecutionPolicy Bypass -File scripts/start-service.ps1` / `scripts/stop-service.ps1`。两者均支持 `-Port 3005` 指定端口（启动与停止须保持一致）；启动脚本额外支持 `-OpenBrowser`。脚本也能识别和停止通过 `npm start` 启动的当前项目服务；开发模式的 Vite 与 watch 进程请在原终端按 Ctrl+C 结束。
 
-本机已提供的基础试听文件在 `docs/audio-details/play-sample`，下载的系统音色在 `docs/audio-details/system-samples`。音频体积较大，不进入 Git；`voices:download` 会补齐缺失的基础试听并下载 192 个系统样本，已有文件会跳过。首次下载基础音色包可能需要较长时间和数百 MB 存储空间。音色样本来自阿里云官方，仅用于音色评估，其使用条件以供应商约定为准。
+本机已提供的基础试听文件在 `docs/audio-details/play-sample`，下载的系统音色在 `docs/audio-details/system-samples`。音频体积较大，不进入 Git；`voices:download` 会补齐缺失的基础试听并下载 192 个系统样本，已有文件会跳过。也可以在「音频试听」页面点击「下载缺失样本」，查看就绪数量和基础音色包下载流量；下载失败后可重试，已有样本会保留。刷新页面后仍可查看后台下载进度。首次下载基础音色包可能需要较长时间和数百 MB 存储空间。音色样本来自阿里云官方，仅用于音色评估，其使用条件以供应商约定为准。
 
 ## 首次配置
 

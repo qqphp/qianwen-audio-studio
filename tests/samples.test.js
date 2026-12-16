@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { zipSync } from 'fflate';
+import { createSampleDownloader } from '../server/samples.js';
+const wav = () => { const b = Buffer.alloc(44); b.write('RIFF'); b.write('WAVE', 8); return b; };
+test('downloads missing samples, deduplicates catalog, skips existing files and retries failures', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'samples-test-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const base = { path: '/samples/base/base.wav' };
+  const system = { path: '/samples/system/model/voice.wav', url: 'https://example.test/voice.wav' };
+  let fail = true, requests = 0;
+  const downloader = createSampleDownloader({ root, voices: [{ samples: [base, system, base] }], fetcher: async url => {
+    requests++;
+    if (url.endsWith('.zip')) return new Response(zipSync({ 'nested/base.wav': wav() }));
+    return new Response(fail ? 'failure' : wav(), { status: fail ? 503 : 200 });
+  } });
+  assert.equal((await downloader.inspect()).total, 2);
+  downloader.start(); downloader.start();
+  let state = await downloader.wait();
+  assert.equal(state.status, 'error');
+  assert.equal(state.completed, 1);
+  assert.equal(state.failed, 1);
+  assert.equal(requests, 2);
+  fail = false;
+  downloader.start(); state = await downloader.wait();
+  assert.equal(state.status, 'success');
+  assert.equal(state.completed, 2);
+  assert.equal(state.downloaded, 1);
+  assert.equal(requests, 3);
+  downloader.start(); state = await downloader.wait();
+  assert.equal(state.downloaded, 0);
+  assert.equal(requests, 3);
+});
+test('invalid WAV is never saved as a completed sample', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'samples-test-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const downloader = createSampleDownloader({ root, voices: [{ samples: [{ path: '/samples/system/bad.wav', url: 'https://example.test/bad' }] }], fetcher: async () => new Response('invalid audio') });
+  downloader.start();
+  const state = await downloader.wait();
+  assert.equal(state.status, 'error');
+  assert.equal(state.completed, 0);
+  await assert.rejects(fs.stat(path.join(root, 'docs/audio-details/system-samples/bad.wav')));
+});

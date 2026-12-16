@@ -7,6 +7,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { Zip, ZipPassThrough } from "fflate";
 import { once } from "node:events";
+import { createSampleDownloader } from "./samples.js";
 import { createStore } from "./store.js";
 import { createProviders, redact, textUrl } from "./providers.js";
 import { MODELS, validateSegment, defaults } from "../shared/contract.js";
@@ -21,6 +22,7 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
     store = createStore(dataDir),
     providers = createProviders(store),
     active = new Map();
+  const samples = createSampleDownloader({ root, voices });
   const audioDir = path.join(dataDir, "audio");
   fs.mkdirSync(audioDir, { recursive: true });
   const safeError = (e) => {
@@ -103,6 +105,8 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
     store.saveSettings(old);
     res.json(publicSettings());
   });
+  app.get("/api/samples/download", async (req, res) => res.json(await samples.inspect()));
+  app.post("/api/samples/download", (req, res) => res.status(202).json(samples.start()));
   app.get("/api/voices", (req, res) => res.json(voices));
   app.get("/api/guide", (req, res) =>
     res
