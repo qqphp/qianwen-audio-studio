@@ -446,15 +446,33 @@ test("end-to-end: settings, models, AI scripts, all job types, SSE, retry, cance
           assert.ok(j.combined, j.mergeError);
           assert.equal((await fetch(base + j.combined)).status, 200);
         }
-        const zip = unzipSync(
-          new Uint8Array(
-            await (
-              await fetch(base + "/api/jobs/" + j.id + "/download")
-            ).arrayBuffer(),
-          ),
-        );
+        const archive = Buffer.from(await (
+          await fetch(base + "/api/jobs/" + j.id + "/download")
+        ).arrayBuffer());
+        const end = archive.length - 22;
+        assert.equal(archive.readUInt32LE(end), 0x06054b50);
+        let offset = archive.readUInt32LE(end + 16);
+        const count = archive.readUInt16LE(end + 10);
+        for (let i = 0; i < count; i++) {
+          assert.equal(archive.readUInt32LE(offset), 0x02014b50);
+          const local = archive.readUInt32LE(offset + 42);
+          const nameLength = archive.readUInt16LE(offset + 28);
+          const name = archive.toString("utf8", offset + 46, offset + 46 + nameLength);
+          assert.equal(archive.readUInt32LE(local), 0x04034b50);
+          assert.equal(archive.readUInt16LE(local + 6), archive.readUInt16LE(offset + 8), `${name}: ZIP header flags must match`);
+          assert.equal(archive.readUInt16LE(local + 8), archive.readUInt16LE(offset + 10));
+          const dataStart = local + 30 + archive.readUInt16LE(local + 26) + archive.readUInt16LE(local + 28);
+          const descriptor = dataStart + archive.readUInt32LE(offset + 20);
+          assert.equal(archive.readUInt32LE(descriptor), 0x08074b50);
+          assert.deepEqual(archive.subarray(descriptor + 4, descriptor + 16), archive.subarray(offset + 16, offset + 28), `${name}: CRC and sizes must match`);
+          offset += 46 + nameLength + archive.readUInt16LE(offset + 30) + archive.readUInt16LE(offset + 32);
+        }
+        assert.equal(offset, end);
+        const zip = unzipSync(archive);
         assert.ok(zip["script.json"]);
         assert.ok(zip["audio/001.wav"]);
+        assert.deepEqual(Buffer.from(zip["audio/001.wav"]), audio);
+        assert.equal(JSON.parse(Buffer.from(zip["script.json"]).toString()).id, j.id);
       }
     },
   );

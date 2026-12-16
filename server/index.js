@@ -449,6 +449,14 @@ export function createApp({ dataDir = path.join(root, "data") } = {}) {
     res.attachment(`qianwen-${j.id.slice(0, 8)}.zip`);
     const zip = new Zip((err, chunk, final) => {
       if (err) return res.destroy(err);
+      if (final) {
+        // fflate 0.8.4 omits the data-descriptor flag from the central directory.
+        const directory = new DataView(chunk.buffer, chunk.byteOffset, chunk.byteLength);
+        for (let offset = 0; directory.getUint32(offset, true) === 0x02014b50;) {
+          directory.setUint16(offset + 8, directory.getUint16(offset + 8, true) | 0x08, true);
+          offset += 46 + directory.getUint16(offset + 28, true) + directory.getUint16(offset + 30, true) + directory.getUint16(offset + 32, true);
+        }
+      }
       res.write(chunk);
       if (final) res.end();
     });
