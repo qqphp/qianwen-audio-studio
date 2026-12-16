@@ -76,9 +76,12 @@ try {
         if ($occupied) { throw "Port $Port is occupied by an unrecognized service. It was not stopped. Choose another port with -Port." }
 
         $nodePath = (Get-Command node.exe -ErrorAction Stop).Source
+        $nodePath = (& $nodePath -p 'process.execPath').Trim()
         $nodeVersion = (& $nodePath --version).TrimStart('v').Split('.')[0]
         if ([int]$nodeVersion -lt 24) { throw 'Node.js 24 or newer is required.' }
-        $npmPath = (Get-Command npm.cmd -ErrorAction Stop).Source
+        $npmCommand = Get-Command npm.cmd, npm.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (!$npmCommand) { throw 'npm was not found. Install Node.js 24 or newer with npm, then retry.' }
+        $npmPath = $npmCommand.Source
         Push-Location $projectRoot
         try {
             if (!(Test-Path -LiteralPath (Join-Path $projectRoot 'node_modules'))) {
